@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stone Paper Scissors Game</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            text-align: center;
+            background-color: #f0f0f0;
+            padding-top: 50px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 16px;
+            margin: 10px;
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            color: blue;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 24px;
+            color: #444;
+        }
+
+        .boxcolor {
+            background-color: #d1ffd1;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Stone Paper Scissors Game</h1>
+    <p>Choose your move</p>
+
+    <div class="mychoice">
+        <button class="player">Stone</button>
+        <button class="player">Paper</button>
+        <button class="player">Scissor</button>
+    </div>
+
+    <h4>computer choice</h4>
+
+    <div class="computer choice">
+        <button class="computers">Stone</button>
+        <button class="computers">Paper</button>
+        <button class="computers">Scissor</button>
+    </div>
+
+    <h2 id="result"></h2>
+
+    <script>
+        const playerButtons = document.getElementsByClassName("player");
+        const computerButtons = document.getElementsByClassName("computers");
+        const resultText = document.getElementById("result");
+
+        for (let i = 0; i < playerButtons.length; i++) {
+            playerButtons[i].addEventListener("click", function () {
+                // Remove previous highlights
+                for (let j = 0; j < playerButtons.length; j++) {
+                    playerButtons[j].classList.remove("boxcolor");
+                }
+                playerButtons[i].classList.add("boxcolor");
+
+                // Computer's random choice
+                const computerIndex = Math.floor(Math.random() * 3);
+
+                // Highlight computer choice
+                for (let j = 0; j < computerButtons.length; j++) {
+                    computerButtons[j].classList.remove("boxcolor");
+                }
+                computerButtons[computerIndex].classList.add("boxcolor");
+
+                // Determine result
+                let result = "Computer won!";
+                if (i === computerIndex) {
+                    result = "It's a draw!";
+                } else if (
+                    (i === 0 && computerIndex === 2) || // Stone beats Scissor
+                    (i === 1 && computerIndex === 0) || // Paper beats Stone
+                    (i === 2 && computerIndex === 1)    // Scissor beats Paper
+                ) {
+                    result = "You win!";
+                    alert("🎉 Congratulations! You Win!");
+                }
+
+                resultText.innerText = result;
+            });
+        }
+    </script>
+</body>
+
+</html>
